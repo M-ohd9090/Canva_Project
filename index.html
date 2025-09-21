@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Designer</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div id="thumbnails">
+                </div>
+            <button id="add-page-btn">Add Page</button>
+        </div>
+
+        <div class="canvas-container">
+            <div class="swiper-container">
+                <div class="swiper-wrapper" id="canvas-pages">
+                    </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+
+        <div class="inspector">
+            <h2>Design Page</h2>
+            <form id="design-form" class="controls-panel">
+                <div class="form-group">
+                    <label for="background-image-input">Background Image:</label>
+                    <input type="file" id="background-image-input" accept="image/*">
+                </div>
+               
+                <hr>
+
+                <h3>Text Settings</h3>
+                <div class="form-group">
+                    <button type="button" id="add-text-btn">Add New Text</button>
+                </div>
+
+                <div id="text-controls-panel">
+                    <div class="form-group">
+                        <label for="text-input">Text Content:</label>
+                        <textarea id="text-input" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="font-select">Font:</label>
+                        <select id="font-select">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="'Playfair Display', serif">Playfair Display</option>
+                            <option value="'Oswald', sans-serif">Oswald</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="font-size-input">Font Size:</label>
+                        <input type="number" id="font-size-input" value="24" min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="color-input">Text Color:</label>
+                        <input type="color" id="color-input" value="#ffffff">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mobile-controls">
+        <button id="toggle-sidebar-btn">Thumbnails</button>
+        <button id="toggle-inspector-btn">Design</button>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

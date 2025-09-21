@@ -1,0 +1,141 @@
+/* Base Styles for Mobile-First Approach */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* --- Panel Layouts --- */
+.sidebar, .inspector {
+    display: none;
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+.sidebar {
+    left: 0;
+    transform: translateX(-100%);
+    width: 200px;
+}
+
+.inspector {
+    right: 0;
+    transform: translateX(100%);
+    width: 280px;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.inspector.open {
+    transform: translateX(0);
+}
+
+.canvas-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9ecef;
+    position: relative;
+    padding: 20px;
+}
+
+.swiper-container {
+    width: 100%;
+    height: auto;
+    max-width: 360px;
+    max-height: 640px;
+    aspect-ratio: 9 / 16;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.swiper-slide {
+    position: relative; /* Crucial for positioning text elements */
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: #fff;
+}
+
+/* --- New Text Element Styles --- */
+.text-element {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    padding: 5px;
+    outline: none;
+    border: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.text-element:hover {
+    border-color: rgba(0, 123, 255, 0.5);
+}
+
+.text-element.active {
+    border-color: #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* --- Other UI Components --- */
+.mobile-controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-controls button, #add-page-btn, #add-text-btn {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+#add-text-btn { width: 100%; }
+.mobile-controls button { width: 48%; }
+
+/* ... Other existing styles for thumbnails, inspector, forms ... */
+
+@media (min-width: 992px) {
+    .main-container {
+        flex-direction: row;
+    }
+    .sidebar, .inspector {
+        display: flex;
+        position: relative;
+        transform: translateX(0);
+        box-shadow: none;
+        border-right: 1px solid #ddd;
+    }
+    .mobile-controls { display: none; }
+}
